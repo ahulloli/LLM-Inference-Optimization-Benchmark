@@ -1,0 +1,31 @@
+# Benchmark configuration
+# Model to benchmark — opt-1.3b is good for testing without a large GPU
+# For a more impressive demo: facebook/opt-6.7b, mistralai/Mistral-7B-v0.1
+model: "facebook/opt-1.3b"
+
+# Backends to run: hf (HuggingFace baseline), vllm
+backends:
+  - hf
+  - vllm
+
+# Precision modes for quantization sweep
+precisions:
+  - fp32
+  - fp16
+  - int8
+
+# Batch sizes to sweep for throughput/latency curves
+batch_sizes:
+  - 1
+  - 4
+  - 8
+  - 16
+
+# Number of tokens to generate per prompt
+max_new_tokens: 128
+
+# Number of prompts to use from the multilingual set
+num_prompts: 4
+
+# Output directory for JSON results and plots
+output_dir: "./results"
